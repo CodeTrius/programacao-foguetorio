@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foguetório</title>
+<meta name="description" content="Roguelike de fogos de artifício em reação em cadeia pelas festas do Brasil.">
+<meta name="theme-color" content="#0f0b24">
+<!--build:fonts-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Bungee&family=Shrikhand&display=swap">
+<!--/build:fonts-->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--build:body-->
+<div id="app">
+  <canvas id="sky" aria-label="Céu do festival: clique para soltar uma faísca"></canvas>
+
+  <div class="top">
+    <header id="hud" class="hud" hidden>
+      <div class="hud-l">
+        <div class="fest-line"><span id="h-fest" class="fest-name"></span><span id="h-festn" class="fest-n"></span><span id="h-diff" class="diff-chip"></span></div>
+        <div id="h-show" class="show-name"></div>
+      </div>
+      <div class="board" id="h-board">
+        <div class="board-nums"><span id="h-score" class="board-score">0</span><span class="board-of">/</span><span id="h-target" class="board-target">0</span></div>
+        <div class="board-bar"><i id="h-bar"></i></div>
+        <div id="h-rule" class="rule-chip" hidden></div>
+      </div>
+      <div class="hud-r">
+        <div class="money" id="h-money">$0</div>
+        <div class="fuse-box">
+          <div class="fuses" id="h-fuses" role="img"></div>
+          <div class="fuse-timer" id="h-timer" hidden><i></i></div>
+        </div>
+        <button class="icon-btn" data-act="pause" aria-label="Pausa / Pause">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1.5"/><rect x="12" y="3" width="4" height="14" rx="1.5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="relics" class="relic-string" hidden></div>
+  </div>
+
+  <div class="chain-dock">
+    <div id="chain" class="chain" hidden>
+      <div class="chain-count"><b id="c-n">0</b> <span id="c-lbl"></span></div>
+      <div class="chain-calc">
+        <span class="pill pill-c" id="c-chips">0</span>
+        <span class="x" aria-hidden="true">×</span>
+        <span class="pill pill-m" id="c-mult">1</span>
+      </div>
+      <div class="chain-total" id="c-total" hidden></div>
+    </div>
+  </div>
+
+  <div id="callout" class="callout" aria-live="polite"></div>
+  <div id="banner" class="banner" hidden></div>
+  <div id="hint" class="hint" hidden></div>
+  <button id="h-deck" class="deck-btn" data-act="deck" hidden></button>
+
+  <section id="s-title" class="screen" hidden></section>
+  <section id="s-intro" class="screen" hidden></section>
+  <section id="s-summary" class="screen" hidden></section>
+  <section id="s-shop" class="screen screen-shop" hidden></section>
+  <section id="s-over" class="screen" hidden></section>
+  <section id="s-win" class="screen" hidden></section>
+
+  <section id="m-new" class="modal" role="dialog" aria-modal="true" hidden></section>
+  <section id="m-daily" class="modal" role="dialog" aria-modal="true" hidden></section>
+  <section id="m-album" class="modal" role="dialog" aria-modal="true" hidden></section>
+  <section id="m-deck" class="modal" role="dialog" aria-modal="true" hidden></section>
+  <section id="m-pause" class="modal" role="dialog" aria-modal="true" hidden></section>
+  <section id="m-help" class="modal" role="dialog" aria-modal="true" hidden></section>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="ach" class="ach" role="status" aria-live="polite"></div>
+</div>
+<!--/build:body-->
+<!--build:scripts-->
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<!--/build:scripts-->
+</body>
+</html>
