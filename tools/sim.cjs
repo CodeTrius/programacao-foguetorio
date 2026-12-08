@@ -21,6 +21,16 @@ const PATIENCE = +opt('patience', 0); // segundos observando o céu antes de ati
 const CHAR = args.includes('--char') ? args[args.indexOf('--char') + 1] : 'capi';
 const FRESH = !!opt('fresh', false); // jogador novo: tudo que é desbloqueável ainda trancado
 
+for (const name of ['runs','level','noise','wait','patience']) {
+  const i = args.indexOf('--' + name);
+  if (i >= 0 && (args[i + 1] === undefined || args[i + 1].startsWith('--') || args[i + 1].trim() === '')) {
+    throw new RangeError('Informe um valor numérico para --' + name);
+  }
+}
+if (!Number.isSafeInteger(RUNS) || RUNS < 1 || !Number.isInteger(LEVEL) || LEVEL < 1 || LEVEL > 10 ||
+    ![NOISE, WAIT, PATIENCE].every(x => Number.isFinite(x) && x >= 0) || !['value','count'].includes(AIM)) {
+  throw new RangeError('Parâmetros inválidos: partidas positivas, nível 1–10, tempos e ruído finitos não negativos, mira value ou count.');
+}
 const root = path.join(__dirname, '..');
 const files = ['js/util.js', 'js/data.js', 'js/i18n.js', 'js/engine.js', 'js/game.js'];
 const noop = new Proxy(function () {}, { get: () => noop, apply: () => undefined });
@@ -136,7 +146,7 @@ function simulate(level, runs) {
 }
 
 const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
-const median = a => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+const median = a => { const s = a.slice().sort((x, y) => x - y); const mid = Math.floor(s.length / 2); return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2; };
 
 if (SWEEP) {
   console.log(`\nVarredura de dificuldade · ${RUNS} partidas por nível · ruído ${NOISE}`);
